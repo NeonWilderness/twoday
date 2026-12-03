@@ -1,6 +1,6 @@
-const Twoday = require('../src/index');
-require('dotenv-safe').config();
-jest.setTimeout(20000);
+import * as Twoday from '../src/index';
+import dotenvSafe from 'dotenv-safe';
+dotenvSafe.config();
 const td = new Twoday.Twoday('dev', { silent: true });
 const alias = 'sysmgr';
 const layoutName = 'responsive';

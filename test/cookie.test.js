@@ -1,6 +1,6 @@
-const Twoday = require('../src/index');
-require('dotenv-safe').config();
-jest.setTimeout(20000);
+import * as Twoday from '../src/index';
+import dotenvSafe from 'dotenv-safe';
+dotenvSafe.config();
 
 describe('Can login and receive/store all necessary cookies', () => {
   it('should login to dev and get/store the relevant cookies', () => {

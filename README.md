@@ -60,6 +60,12 @@ silent? | boolean | false | Suppress console messages
 const Twoday = require('@neonwilderness/twoday');
 const td = new Twoday.Twoday('prod', { silent: true });
 ```
+
+The package ships both CommonJS and ES module builds (Node 20+). With ESM:
+```
+import { Twoday } from '@neonwilderness/twoday';
+const td = new Twoday('prod', { silent: true });
+```
 <hr>
 
 ### Login

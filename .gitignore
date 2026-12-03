@@ -1,3 +1,4 @@
+.claude/
 .env
 .prettierrc.json
 .vscode
@@ -7,3 +8,4 @@ node_modules
 notes.txt
 test.jpg
 try.js
+dist

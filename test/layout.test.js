@@ -1,9 +1,9 @@
-const fs = require('node:fs');
-const path = require('node:path');
-const Twoday = require('../src/index');
-require('dotenv-safe').config();
+import fs from 'node:fs';
+import path from 'node:path';
+import * as Twoday from '../src/index';
+import dotenvSafe from 'dotenv-safe';
+dotenvSafe.config();
 
-jest.setTimeout(20000);
 const td = new Twoday.Twoday('prod', { silent: true });
 const alias = 'foundation';
 const layoutName = 'alien';
@@ -43,14 +43,14 @@ describe('Can work with Twoday layouts', () => {
   });
 
   it('should throw when layout name is missing', async () => {
-    const mockExit = jest.spyOn(process, 'exit').mockImplementation(() => {});
+    const mockExit = vi.spyOn(process, 'exit').mockImplementation(() => {});
     await td.useLayout(alias, null);
     expect(mockExit).toHaveBeenCalledWith(1);
     mockExit.mockRestore();
   });
 
   it('should throw when layout name does not exist', async () => {
-    const mockExit = jest.spyOn(process, 'exit').mockImplementation(() => {});
+    const mockExit = vi.spyOn(process, 'exit').mockImplementation(() => {});
     await td.useLayout(alias, 'unkownLayoutName');
     expect(mockExit).toHaveBeenCalledWith(1);
     mockExit.mockRestore();

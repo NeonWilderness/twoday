@@ -1,9 +1,9 @@
-const Twoday = require('../src/index.js');
+import * as Twoday from '../src/index';
 
 const td = new Twoday.Twoday('prod', { silent: true });
 describe('Can diff skins', () => {
   it('should throw an error upon wrong fields in skin param', () => {
-    const mockExit = jest.spyOn(process, 'exit').mockImplementation(() => {});
+    const mockExit = vi.spyOn(process, 'exit').mockImplementation(() => {});
     td.diffSkin('Site.anything', { desc: '' }, {});
     expect(mockExit).toHaveBeenCalledWith(1);
     mockExit.mockRestore();

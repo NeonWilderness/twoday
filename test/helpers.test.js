@@ -1,7 +1,7 @@
-const Twoday = require('../src/index');
-require('dotenv-safe').config();
+import * as Twoday from '../src/index';
+import dotenvSafe from 'dotenv-safe';
+dotenvSafe.config();
 
-jest.setTimeout(20000);
 const td = new Twoday.Twoday('prod');
 
 describe('Provides working helper functions', () => {
@@ -50,7 +50,7 @@ describe('Provides working helper functions', () => {
 
   it('should throw when falsely calling listItems', async () => {
     await td.login();
-    const mockExit = jest.spyOn(process, 'exit').mockImplementation(() => {});
+    const mockExit = vi.spyOn(process, 'exit').mockImplementation(() => {});
     await td.listItems('neonwilderness', 'wrongResType');
     expect(mockExit).toHaveBeenCalledWith(1);
     mockExit.mockRestore();

@@ -1,6 +1,6 @@
-const Twoday = require('../src/index.js');
-require('dotenv-safe').config();
-jest.setTimeout(20000);
+import * as Twoday from '../src/index';
+import dotenvSafe from 'dotenv-safe';
+dotenvSafe.config();
 
 describe('Can instantiate a valid Twoday class', () => {
   it('should work with platform=prod', () => {

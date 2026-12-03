@@ -1,7 +1,7 @@
-const Twoday = require('../src/index');
-require('dotenv-safe').config();
+import * as Twoday from '../src/index';
+import dotenvSafe from 'dotenv-safe';
+dotenvSafe.config();
 
-jest.setTimeout(20000);
 
 const delay = 1000;
 const td = new Twoday.Twoday('dev', { delay });

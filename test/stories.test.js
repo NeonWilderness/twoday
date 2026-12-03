@@ -1,8 +1,8 @@
-const cheerio = require('cheerio');
-const Twoday = require('../src/index');
-require('dotenv-safe').config();
+import * as cheerio from 'cheerio';
+import * as Twoday from '../src/index';
+import dotenvSafe from 'dotenv-safe';
+dotenvSafe.config();
 
-jest.setTimeout(20000);
 const td = new Twoday.Twoday('prod');
 const alias = 'foundation';
 

@@ -1,22 +1,26 @@
 {
   "name": "@neonwilderness/twoday",
-  "version": "0.9.5",
+  "version": "0.10.0",
   "description": "Module to help interact with the most relevant functions of the Twoday blogger platform",
-  "main": "./src/index.js",
-  "types": "./types/index.d.ts",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./types/index.d.ts",
-      "import": "./src/index.js",
-      "require": "./src/index.js",
-      "node": "./src/index.js",
-      "default": "./src/index.js"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
   "files": [
-    "src",
+    "dist",
     "docs",
-    "types",
     ".env.example",
     "CHANGELOG.md",
     "LICENSE",
@@ -24,8 +28,11 @@
     "README.md"
   ],
   "scripts": {
-    "update": "ncu -u -x chalk,got && npm i",
-    "test": "jest"
+    "update": "ncu -u -x chalk,got,typescript && npm i",
+    "build": "tsup src/index.ts --format esm,cjs --dts --target node20 --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
   },
   "repository": {
     "type": "git",
@@ -37,13 +44,19 @@
   ],
   "author": "NeonWilderness",
   "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "bugs": {
     "url": "https://github.com/NeonWilderness/twoday/issues"
   },
   "homepage": "https://github.com/NeonWilderness/twoday#readme",
   "devDependencies": {
-    "@types/jest": "^30.0.0",
-    "dotenv-safe": "^9.1.0"
+    "@types/node": "^26.6.11",
+    "dotenv-safe": "^9.1.0",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "chalk": "^4.1.2",
@@ -52,5 +65,8 @@
     "form-data": "^4.0.6",
     "got": "^11.8.6",
     "tough-cookie": "^6.1.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }
