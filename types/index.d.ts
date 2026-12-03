@@ -180,14 +180,14 @@ export declare class Twoday {
   deleteFile(alias: string, fileName: string): Promise<Response>;
   createFile(alias: string, file: tFileInfo): Promise<tFileID>;
   updateFile(alias: string, file: tFileInfo): Promise<tFileID>;
-  downloadFiles(alias: string, path: string): void;
+  downloadFiles(alias: string, path: string): Promise<void>;
   // images
   listImages(alias: string, layout?: string): Promise<tResourceInfo[]>;
   hasImage(alias: string, imgName: string, layout?: string): Promise<boolean>;
   deleteImage(alias: string, imgName: string, layout?: string): Promise<Response>;
   createImage(alias: string, image: tImageInfo): Promise<tImageID>;
   updateImage(alias: string, image: tImageInfo): Promise<tImageID>;
-  downloadImages(alias: string, path: string): void;
+  downloadImages(alias: string, path: string): Promise<void>;
   // stories
   getNiceUrl(url: string): string;
   listStories(alias: string, fromPage?: number, toPage?: number): Promise<tStoryList>;
@@ -198,7 +198,7 @@ export declare class Twoday {
   getStoryTopics(alias: string): Promise<tTopicUrl[]>;
   // layout
   #getLayoutData(alias: string): Promise<tLayoutData>;
-  #validateLayout(alias: string, layout: string): void;
+  #validateLayout(alias: string, layout: string): Promise<void>;
   getLayout(alias: string, refresh?: boolean): Promise<tLayoutData>;
   getActiveLayoutUrl(alias: string): Promise<string>;
   getActiveLayoutName(alias: string): Promise<string>;

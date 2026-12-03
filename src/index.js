@@ -91,10 +91,10 @@ class Twoday {
     try {
       if (alias !== this.static.alias || resType !== this.static.resType) {
         const iconUrl = `${this.getAliasDomain(alias)}/images/icon`;
-        this.static.alias = alias;
-        this.static.resType = resType;
         const res = await this.delayed(this.got.get(iconUrl));
         const staticURL = `${res.url.split('/').splice(0, 4).join('/')}/`;
+        this.static.alias = alias;
+        this.static.resType = resType;
         this.static.url = resType ? `${staticURL}${resType}/` : staticURL;
       }
       return this.static.url;
@@ -516,7 +516,7 @@ class Twoday {
         }
 
         if (!hasChanged) {
-          if (!this.silent) console.log(chalk.gray(`Skipping update of skin ${skin.name} (unchanged).`));
+          if (!this.silent) console.log(chalk.gray(`Skipping update of skin ${skinName} (unchanged).`));
           return;
         }
       }
@@ -740,37 +740,38 @@ class Twoday {
 
   async downloadFiles(alias, path) {
     try {
-      const files = await td.listFiles(alias);
-      await td.downloadItems(files, path);
+      const files = await this.listFiles(alias);
+      await this.downloadItems(files, path);
     } catch (err) {
       this.#handleError(`Error while downloading files for "${alias}"`, err, cThrowAndExit);
     }
   }
 
-  #validateLayout(alias, layout) {
-    if (this.getLayoutNames(alias).includes(layout)) return;
+  async #validateLayout(alias, layout) {
+    if ((await this.getLayoutNames(alias)).includes(layout)) return;
     this.#handleError(`No such layout "${layout}" in blog "${alias}"`, null, cThrowAndExit);
   }
 
   async listImages(alias, layout = '') {
-    if (layout) this.#validateLayout(alias, layout);
+    if (layout) await this.#validateLayout(alias, layout);
     const imgType = layout ? `layouts/${layout}/images/all` : 'images';
     return await this.listItems(alias, imgType);
   }
 
   async hasImage(alias, imgName, layout = '') {
-    if (layout) this.#validateLayout(alias, layout);
+    if (layout) await this.#validateLayout(alias, layout);
     const imgType = layout ? `layouts/${layout}/images` : 'images';
     return await this.hasItem(alias, imgType, imgName);
   }
 
   async deleteImage(alias, imgName, layout = '') {
-    if (layout) this.#validateLayout(alias, layout);
+    if (layout) await this.#validateLayout(alias, layout);
     const imgType = layout ? `layouts/${layout}/images` : 'images';
     return await this.deleteItem(alias, imgType, imgName);
   }
 
   async createImage(alias, image) {
+    let imgName = '';
     try {
       this.#checkLoggedIn();
 
@@ -788,9 +789,9 @@ class Twoday {
       };
       const param = Object.assign(defaults, image);
       if (!param.path && !param.url) throw new Error('New image must have an image file path or an URL!');
-      const imgName = param.alias || (param.path || param.url).split('/').pop();
+      imgName = param.alias || (param.path || param.url).split('/').pop();
 
-      if (param.layout) this.#validateLayout(param.alias, param.layout);
+      if (param.layout) await this.#validateLayout(alias, param.layout);
       const layout = param.layout ? `/layouts/${param.layout}` : '';
       const createUrl = `${this.getAliasDomain(alias)}${layout}/images/create`;
       let response = await this.delayed(this.got.get(createUrl));
@@ -828,6 +829,7 @@ class Twoday {
   }
 
   async updateImage(alias, image) {
+    let imgAlias = '';
     try {
       this.#checkLoggedIn();
 
@@ -841,13 +843,13 @@ class Twoday {
         layout: ''
       };
       const param = Object.assign(defaults, image);
-      const imgAlias = param.alias || '';
+      imgAlias = param.alias || '';
       delete param.alias;
 
       if (!imgAlias) throw new Error('Image alias is missing!');
       if (!param.path && !param.url) throw new Error('Replacing image must have an image file path or an URL!');
 
-      if (param.layout) this.#validateLayout(param.alias, param.layout);
+      if (param.layout) await this.#validateLayout(alias, param.layout);
       const layout = param.layout ? `/layouts/${param.layout}` : '';
       const replaceUrl = `${this.getAliasDomain(alias)}${layout}/images/${imgAlias}/replace`;
       let response = await this.delayed(this.got.get(replaceUrl));
@@ -876,8 +878,8 @@ class Twoday {
 
   async downloadImages(alias, path) {
     try {
-      const images = await td.listImages(alias);
-      await td.downloadItems(images, path);
+      const images = await this.listImages(alias);
+      await this.downloadItems(images, path);
     } catch (err) {
       this.#handleError(`Error while downloading images for "${alias}"`, err, cThrowAndExit);
     }
@@ -888,9 +890,6 @@ class Twoday {
     url = url.replace(/ü/g, 'ue');
     url = url.replace(/ä/g, 'ae');
     url = url.replace(/ö/g, 'oe');
-    url = url.replace(/Ü/g, 'Ue');
-    url = url.replace(/Ä/g, 'Ae');
-    url = url.replace(/Ö/g, 'Oe');
     url = url.replace(/ß/g, 'ss');
     url = url.replace(/[^a-z0-9 -]/g, '');
     url = url.replace(/\s/g, '-');

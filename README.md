@@ -50,7 +50,7 @@ options | tUserOptions | object
 tUserOptions Property | Type | Default | Text
 --- | --- | --- | ---
 delay? | number | 100 | Delay in ms between http calls
-agreed? | string | '20240210a' | Current "Agreed terms of usage" version
+agreedVersion? | string | '20240210a' | Current "Agreed terms of usage" version
 silent? | boolean | false | Suppress console messages
 
 > The options field may even be empty or completely omitted.
