@@ -1,6 +1,6 @@
-import * as Twoday from '../src/index';
+import { Twoday } from '../dist/index.js';
 
-const td = new Twoday.Twoday('prod', { silent: true });
+const td = new Twoday('prod', { silent: true });
 describe('Can diff skins', () => {
   it('should throw an error upon wrong fields in skin param', () => {
     const mockExit = vi.spyOn(process, 'exit').mockImplementation(() => {});

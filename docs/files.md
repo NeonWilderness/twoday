@@ -27,7 +27,7 @@ url | string | the file's url
 
 #### Example: Log out all files of blog alias 'mmm'
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const alias = 'mmm';
 const resInfos = await td.listFiles(alias);
@@ -49,7 +49,7 @@ fileName | string | a file name
 
 #### Example: Check if file mySuperSong exists on the neonwilderness blog
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const hasSong = await td.hasFile('neonwilderness', 'mySuperSong');
 console.log(`File mySuperSong does ${hasSong ? '' : 'not '}exist.`)
@@ -77,9 +77,9 @@ description | string | a textual file description
 
 #### Example: Update a minified JavaScript file *commentform-min* on blog alias *neonwilderness*
 ```
-const path = require('path');
+const path = require('node:path');
 ...
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const fileID = await td.updateFile('neonwilderness', {
   name: 'commentform-min',
@@ -113,9 +113,9 @@ description | string | a textual file description
 
 #### Example: Create a JSON file with the name "version" on blog alias *neonwilderness*
 ```
-const path = require('path');
+const path = require('node:path');
 ...
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const fileID = await td.createFile('neonwilderness', {
   name: 'version',
@@ -139,9 +139,9 @@ fileName | string | a file name
 
 #### Example: Create a test JavaScript file and immediately delete it again
 ```
-const path = require('path');
+const path = require('node:path');
 ...
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const alias = 'neonwilderness';
 const file = {

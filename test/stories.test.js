@@ -1,9 +1,9 @@
 import * as cheerio from 'cheerio';
-import * as Twoday from '../src/index';
+import { Twoday } from '../dist/index.js';
 import dotenvSafe from 'dotenv-safe';
 dotenvSafe.config();
 
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 const alias = 'foundation';
 
 describe('Can work with Twoday stories', () => {
@@ -22,7 +22,7 @@ describe('Can work with Twoday stories', () => {
     expect(niceurl).toContain('title-no');
   });
 
-  xit('should update/publish a story by id', async () => {
+  it.skip('should update/publish a story by id', async () => {
     const story = {
       title: `Title No.11`,
       id: 1022684884,
@@ -33,7 +33,7 @@ describe('Can work with Twoday stories', () => {
     return await td.updateStory(alias, story);
   });
 
-  xit('should unpublish a published story', async () => {
+  it.skip('should unpublish a published story', async () => {
     const story = {
       title: `Title No.11`,
       id: 1022684884,
@@ -43,7 +43,7 @@ describe('Can work with Twoday stories', () => {
     return await td.updateStory(alias, story);
   });
 
-  xit('should get a story by numeric id', async () => {
+  it.skip('should get a story by numeric id', async () => {
     let res = await td.getStory(alias, '1022380953');
     expect(res).toBeTruthy();
     const $ = cheerio.load(res.body);
@@ -51,7 +51,7 @@ describe('Can work with Twoday stories', () => {
     expect($('.storyContent>p').eq(0).text()).toMatch(/^Sausage kevin/);
   });
 
-  xit('should get a story by nice url', async () => {
+  it.skip('should get a story by nice url', async () => {
     let res = await td.getStory(alias, 'baconipsum');
     expect(res).toBeTruthy();
     const $ = cheerio.load(res.body);
@@ -59,7 +59,7 @@ describe('Can work with Twoday stories', () => {
     expect($('.storyContent>p').eq(0).text()).toMatch(/^Sausage kevin/);
   });
 
-  xit('should check if a story exists', async () => {
+  it.skip('should check if a story exists', async () => {
     await td.login();
     let result = await td.hasStory(alias, 'faktortable');
     expect(result).toBeTruthy();
@@ -69,7 +69,7 @@ describe('Can work with Twoday stories', () => {
     expect(result).toBeFalsy();
   });
 
-  xit('should return all story topics', async () => {
+  it.skip('should return all story topics', async () => {
     let result = await td.getStoryTopics(alias); // no login needed
     console.table(result);
     expect(Array.isArray(result)).toBeTruthy();

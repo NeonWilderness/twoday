@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import * as Twoday from '../src/index';
+import { Twoday } from '../dist/index.js';
 import dotenvSafe from 'dotenv-safe';
 dotenvSafe.config();
 
-const td = new Twoday.Twoday('prod', { silent: true });
+const td = new Twoday('prod', { silent: true });
 const alias = 'foundation';
 const layoutName = 'alien';
 

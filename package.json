@@ -1,6 +1,6 @@
 {
   "name": "@neonwilderness/twoday",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "description": "Module to help interact with the most relevant functions of the Twoday blogger platform",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -31,7 +31,7 @@
     "update": "ncu -u -x chalk,got,typescript && npm i",
     "build": "tsup src/index.ts --format esm,cjs --dts --target node20 --clean",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest",
     "prepublishOnly": "npm run build"
   },
   "repository": {

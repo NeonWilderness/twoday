@@ -16,12 +16,41 @@ It helps you with
 ```
 $ npm install @neonwilderness/twoday
 ```
+Requires Node 20+.
+
+## Usage
+The package ships both an ES module and a CommonJS build, including type definitions.
+
+#### ES module
+```
+import { Twoday } from '@neonwilderness/twoday';
+
+const td = new Twoday('prod');
+await td.login();
+console.log(await td.getMemberships());
+await td.logout();
+```
+
+#### CommonJS
+```
+const { Twoday } = require('@neonwilderness/twoday');
+
+(async () => {
+  const td = new Twoday('prod');
+  await td.login();
+  console.log(await td.getMemberships());
+  await td.logout();
+})();
+```
+
+> All further examples assume `Twoday` has been imported as shown above.
 
 ## Twoday Credentials
 For utilizing most of the API functions you will require a valid twoday.net User and Password which you need to specify in an **.env** file.
 
 1. Copy the *.env.example* file into your Node project directory
 2. Create an *.env* copy of the file and modify/save your Twoday credentials
+3. Load the *.env* file into `process.env` before calling `login()`, e.g. via `node --env-file=.env app.js` or a package such as *dotenv* (the module itself does not read the file)
 
 ## Definitions
 Term | Meaning
@@ -39,7 +68,7 @@ Stories | The blog's articles with data items such as title, createDate, content
 <hr>
 
 ### Class Constructor
-#### new Twoday.Twoday(platform: string, options: object)
+#### new Twoday(platform: string, options: object)
 
 Param | Type | Value/s
 --- | --- | ---
@@ -57,13 +86,6 @@ silent? | boolean | false | Suppress console messages
 
 #### Example: Create a prod instance / no output messages
 ```
-const Twoday = require('@neonwilderness/twoday');
-const td = new Twoday.Twoday('prod', { silent: true });
-```
-
-The package ships both CommonJS and ES module builds (Node 20+). With ESM:
-```
-import { Twoday } from '@neonwilderness/twoday';
 const td = new Twoday('prod', { silent: true });
 ```
 <hr>
@@ -75,7 +97,7 @@ const td = new Twoday('prod', { silent: true });
 
 #### Example: Create a prod instance with a general 50ms delay and login
 ```
-const td = new Twoday.Twoday('prod', { delay: 50 });
+const td = new Twoday('prod', { delay: 50 });
 await td.login();
 ```
 <hr>
@@ -87,7 +109,7 @@ await td.login();
 
 #### Example: Create a prod instance, login, get infos about an alias, then logout
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const alias = 'neonwilderness';
 const { stories } = await td.getInfos(alias);
@@ -109,7 +131,7 @@ await td.logout();
 
 #### Example: Create prod instance, login, get all admin memberships
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const adminBlogs = await td.getMemberships();
 console.log(`My user has ${adminBlogs.length} admin auths.`);

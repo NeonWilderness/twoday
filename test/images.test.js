@@ -1,9 +1,9 @@
 import path from 'node:path';
-import * as Twoday from '../src/index';
+import { Twoday } from '../dist/index.js';
 import dotenvSafe from 'dotenv-safe';
 dotenvSafe.config();
 
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 const alias = 'foundation';
 
 describe('Can work with Twoday images', () => {
@@ -49,7 +49,7 @@ describe('Can work with Twoday images', () => {
     });
   });
 
-  xit('should upload a local image with derived name "test"', async () => {
+  it.skip('should upload a local image with derived name "test"', async () => {
     const imgID = await td.createImage(alias, {
       path: path.resolve(process.cwd(), 'test/test.jpg'),
       alttext: 'Image with a derived name',
@@ -60,7 +60,7 @@ describe('Can work with Twoday images', () => {
     expect(imgID.startsWith('test')).toBeTruthy();
   });
 
-  xit('should upload a local image with a defined name "test02"', async () => {
+  it.skip('should upload a local image with a defined name "test02"', async () => {
     const imgID = await td.createImage(alias, {
       alias: 'test02',
       path: path.resolve(process.cwd(), 'test/test.jpg'),
@@ -72,7 +72,7 @@ describe('Can work with Twoday images', () => {
     expect(imgID.startsWith('test02')).toBeTruthy();
   });
 
-  xit('should upload a remote image by url', async () => {
+  it.skip('should upload a remote image by url', async () => {
     const imgID = await td.createImage(alias, {
       alias: 'test03',
       url: 'https://static.twoday.net/www/layouts/twoday30/header_logo.jpg',
@@ -82,7 +82,7 @@ describe('Can work with Twoday images', () => {
     expect(imgID.startsWith('test03')).toBeTruthy();
   });
 
-  xit('should upload a layout image', async () => {
+  it.skip('should upload a layout image', async () => {
     const imgID = await td.createImage(alias, {
       alias: 'test04',
       path: path.resolve(process.cwd(), 'test/test.jpg'),
@@ -95,7 +95,7 @@ describe('Can work with Twoday images', () => {
     expect(imgID.startsWith('kid')).toBeTruthy();
   });
 
-  xit('should throw when neither path nor url was provided', async () => {
+  it.skip('should throw when neither path nor url was provided', async () => {
     expect(() =>
       td.createImage(alias, {
         alias: 'test',

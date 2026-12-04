@@ -47,7 +47,7 @@ trustedSite | boolean | true=this blog is classified as a trusted site
 
 #### Example: Get basic infos about the neonwilderness blog
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const infos = await td.getInfos('neonwilderness');
 console.log(infos);
@@ -87,7 +87,7 @@ member | string | the member's id number or empty string
 
 #### Example: Get all members of the neonwilderness blog
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const members = await td.getMembers('neonwilderness');
 console.log(JSON.stringify(members, null, 2));
@@ -110,7 +110,7 @@ sidebar02 | array | array of module names (string), e.g. modFreeText05, ...
 
 #### Example: Get all sidebar modules of the www blog
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const sidebarModules = await td.getSidebarModules('www');
 console.log(`These modules are utilized in Sidebar01: ${sidebarModules.sidebar01.join(', ')}.`);
@@ -137,7 +137,7 @@ content | string | HTML/text code content of the module
 
 #### Example: Get heading and content of modFreeText01
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const { heading, content } = await td.getFreeTextModule('www', 'modFreeText01');
 console.log(heading, content);
@@ -164,7 +164,7 @@ options | tFreetext | the module's heading and content as string
 
 #### Example: Update heading and content of modFreeText05
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const res = await td.updateFreeTextModule('neonwilderness', 'modFreeText05', { header: 'Greeting', content: '<p>Hello World!</p>'});
 if (res.statusCode = 200) console.log('Update done!');
@@ -194,7 +194,7 @@ skins | array of tSkin | skin name and url
 
 #### Example: Get heading and skins information of module modUserStatus
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const { heading, skins } = await td.getModuleSkins('www', 'modUserStatus');
 console.log('modUserStatus label:', heading);

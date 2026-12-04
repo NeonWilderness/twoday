@@ -1,8 +1,8 @@
-import * as Twoday from '../src/index';
+import { Twoday } from '../dist/index.js';
 import dotenvSafe from 'dotenv-safe';
 dotenvSafe.config();
 
-const td = new Twoday.Twoday('prod', { delay: 100 });
+const td = new Twoday('prod', { delay: 100 });
 const alias = 'oman2010';
 
 describe('Can provide a list of Twoday stories', () => {

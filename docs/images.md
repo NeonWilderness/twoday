@@ -30,7 +30,7 @@ url | string | the image's url
 
 #### Example: Log out all jpg images of blog alias 'neonwilderness'
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const alias = 'neonwilderness';
 const resInfos = await td.listImages(alias);
@@ -40,7 +40,7 @@ console.log(resInfos.filter(img => img.mime === 'jpg'));
 
 #### Example: List all layout images of blog alias 'foundation'
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const alias = 'foundation';
 const layout = 'twoday30';
@@ -64,7 +64,7 @@ layout? | string | layout name or null
 
 #### Example: Check if image mySelfie exists on the neonwilderness blog
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const hasSelfie = await td.hasImage('neonwilderness', 'mySelfie');
 console.log(`File mySelfie does ${hasSelfie ? '' : 'not '}exist.`)
@@ -72,7 +72,7 @@ console.log(`File mySelfie does ${hasSelfie ? '' : 'not '}exist.`)
 
 #### Example: Check if a "header" layout image exists on the foundation blog
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const hasHeader = await td.hasImage('neonwilderness', 'header', 'twoday30');
 console.log(`File header does ${hasHeader ? '' : 'not '}exist.`)
@@ -106,7 +106,7 @@ layout? | string | layout name or null
 
 #### Example: Update an image 'baum1' on blog alias *neonwilderness*
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const data = { 
   alias: 'baum1',
@@ -156,7 +156,7 @@ layout? | string | an existing layout name of this alias
 
 #### Example: Create a new image with the name "baum2" on blog alias *neonwilderness* as part of photo album "My tree images"
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const data = { 
   alias: 'baum2',
@@ -169,7 +169,7 @@ console.log(`Image ID "${imgID}" successfully created!`);
 
 #### Example: Create a new layout image with the target name "bg" in blog alias *recycle* within its layout name *default*
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const data = { 
   alias: 'bg',
@@ -197,7 +197,7 @@ layout? | string | layout name or null
 
 #### Example: Delete an image ID 'baum3' on blog 'neonwilderness'
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const alias = 'neonwilderness';
 await td.deleteImage(alias, 'baum3');
@@ -205,7 +205,7 @@ await td.deleteImage(alias, 'baum3');
 
 #### Example: Delete a layout image 'success_kid' from layout 'greyboxes' on blog 'mmm'
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 await td.deleteImage('mmm', 'success_kid', 'greyboxes');
 ```

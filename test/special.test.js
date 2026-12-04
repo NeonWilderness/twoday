@@ -1,11 +1,11 @@
-import * as Twoday from '../src/index';
+import { Twoday } from '../dist/index.js';
 import dotenvSafe from 'dotenv-safe';
 dotenvSafe.config();
 
-const td = new Twoday.Twoday('prod', { silent: true });
+const td = new Twoday('prod', { silent: true });
 
 describe('Can work with Alien blogs', () => {
-  xit('should get the proper alien software version', async () => {
+  it.skip('should get the proper alien software version', async () => {
     let version = await td.checkUserAlienVersion('mmm');
     expect(version).not.toBe('N/A');
     version = await td.checkUserAlienVersion('cdn');
@@ -22,7 +22,7 @@ describe('Can do special Twoday tasks', () => {
     await td.logout();
   });
 
-  xit('should get infos about a normal alias', async () => {
+  it.skip('should get infos about a normal alias', async () => {
     const infos = await td.getInfo('neonwilderness');
     console.log(infos);
     expect(typeof infos).toBe('object');
@@ -39,7 +39,7 @@ describe('Can do special Twoday tasks', () => {
     expect(infos.trustedSite).toBeFalsy();
   });
 
-  xit('should get infos about a trusted site alias', async () => {
+  it.skip('should get infos about a trusted site alias', async () => {
     const infos = await td.getInfo('kunstbetrieb');
     console.log(infos);
     expect(typeof infos).toBe('object');
@@ -52,22 +52,22 @@ describe('Can do special Twoday tasks', () => {
     expect(infos.trustedSite).toBeTruthy();
   });
 
-  xit('should return the static URL without resType', async () => {
+  it.skip('should return the static URL without resType', async () => {
     const url = await td.getStaticUrl('neonwilderness');
     expect(url).toBe('https://static.twoday.net/NeonWilderness/');
   });
 
-  xit('should return the static URL with a resType "images"', async () => {
+  it.skip('should return the static URL with a resType "images"', async () => {
     const url = await td.getStaticUrl('neonwilderness', 'images');
     expect(url).toBe('https://static.twoday.net/NeonWilderness/images/');
   });
 
-  xit('should return the static URL with a resType "files"', async () => {
+  it.skip('should return the static URL with a resType "files"', async () => {
     const url = await td.getStaticUrl('neonwilderness', 'files');
     expect(url).toBe('https://static.twoday.net/NeonWilderness/files/');
   });
 
-  xit('should return the sidebar modules order', async () => {
+  it.skip('should return the sidebar modules order', async () => {
     const sidebarModules = await td.getSidebarModules('www');
     expect(sidebarModules.sidebar01).toBeTruthy();
     expect(sidebarModules.sidebar02).toBeTruthy();
@@ -75,7 +75,7 @@ describe('Can do special Twoday tasks', () => {
     expect(sidebarModules.sidebar02).toHaveLength(0);
   });
 
-  xit('should read and log the content of all sidebar freetext modules', async () => {
+  it.skip('should read and log the content of all sidebar freetext modules', async () => {
     const alias = 'www';
     const sidebarModules = await td.getSidebarModules(alias);
     const freetextModules = sidebarModules.sidebar01.filter(module => module.includes('FreeText'));
@@ -90,7 +90,7 @@ describe('Can do special Twoday tasks', () => {
     }
   });
 
-  xit('should get the module heading/skins of non-freetext modules', async () => {
+  it.skip('should get the module heading/skins of non-freetext modules', async () => {
     const alias = 'www';
     const sidebarModules = await td.getSidebarModules(alias);
     const skinModules = sidebarModules.sidebar01.filter(module => !module.includes('FreeText'));

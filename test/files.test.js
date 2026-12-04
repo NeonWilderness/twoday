@@ -1,9 +1,9 @@
 import path from 'node:path';
-import * as Twoday from '../src/index';
+import { Twoday } from '../dist/index.js';
 import dotenvSafe from 'dotenv-safe';
 dotenvSafe.config();
 
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 const alias = 'cdn';
 
 describe('Can work with Twoday files', () => {
@@ -20,7 +20,7 @@ describe('Can work with Twoday files', () => {
   it('should delete a newly created file', () => {
     const file = {
       name: `deletefiletest`,
-      path: path.resolve(process.cwd(), 'src/index.js'),
+      path: path.resolve(process.cwd(), 'src/index.ts'),
       description: 'JavaScript File Delete Test'
     };
     return td.login()

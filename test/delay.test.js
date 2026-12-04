@@ -1,10 +1,10 @@
-import * as Twoday from '../src/index';
+import { Twoday } from '../dist/index.js';
 import dotenvSafe from 'dotenv-safe';
 dotenvSafe.config();
 
 
 const delay = 1000;
-const td = new Twoday.Twoday('dev', { delay });
+const td = new Twoday('dev', { delay });
 
 describe('Consider delays between server hits', () => {
   it('should wait 1000ms between http calls', async () => {

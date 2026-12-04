@@ -5,7 +5,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
-## [Unreleased]
+## [0.10.1]
+### Changed
+- Adapt tests to new call pattern; change script load to compiled dist version
+
+## [0.10.0]
 ### Changed
 - Source converted to TypeScript and split into topic modules (helpers, auth, skins, layout, files, images, stories, modules, special)
 - Package now ships ESM (dist/index.js) and CommonJS (dist/index.cjs) builds with generated type definitions; requires Node 20+

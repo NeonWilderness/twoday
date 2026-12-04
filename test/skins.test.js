@@ -1,8 +1,8 @@
-import * as Twoday from '../src/index';
+import { Twoday } from '../dist/index.js';
 import dotenvSafe from 'dotenv-safe';
 dotenvSafe.config();
 
-const td = new Twoday.Twoday('dev', { silent: true });
+const td = new Twoday('dev', { silent: true });
 const alias = 'neonwilderness';
 
 describe('Can work with Twoday skins', () => {

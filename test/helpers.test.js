@@ -1,8 +1,8 @@
-import * as Twoday from '../src/index';
+import { Twoday } from '../dist/index.js';
 import dotenvSafe from 'dotenv-safe';
 dotenvSafe.config();
 
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 
 describe('Provides working helper functions', () => {
   it('should return the correct alias blog url', () => {

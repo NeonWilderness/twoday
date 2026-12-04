@@ -39,7 +39,7 @@ title | string | the story's title
 
 #### Example: List first 2 pages of most recent stories from blog alias 'neonwilderness'
 ```
-const td = new Twoday.Twoday('prod', { delay: 100 });
+const td = new Twoday('prod', { delay: 100 });
 await td.login();
 const alias = 'neonwilderness';
 const storyInfos = await td.listStories(alias, 0, 1);
@@ -60,7 +60,7 @@ id | string | the story's id
 
 #### Example: Read a certain story from the *foundation* blog
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const res = await td.getStory('foundation', '1022380953');
 if (res) console.log(`The story text is: ${res.body}`);
@@ -80,7 +80,7 @@ id | string | the story's id
 
 #### Example: Check if a certain story exists on the *foundation* blog
 ```
-const td = new Twoday.Twoday('prod');
+const td = new Twoday('prod');
 await td.login();
 const exists = await td.hasStory('foundation', '1022380953');
 console.log(`The story does ${exists ? '' : 'not '}exist.`)
@@ -122,7 +122,7 @@ niceurl | string | the nice url string
 
 #### Example: Create a new story on blog alias *neonwilderness*
 ```
-const td = new Twoday.Twoday('prod', { delay: 300 });
+const td = new Twoday('prod', { delay: 300 });
 await td.login();
 const story = { 
   title: 'The Falling Man',
@@ -166,7 +166,7 @@ action? | string | 'save' or 'publish'
 
 #### Example: Update a story on blog alias *neonwilderness*
 ```
-const td = new Twoday.Twoday('prod', { delay: 300 });
+const td = new Twoday('prod', { delay: 300 });
 await td.login();
 const story = { 
   title: 'The 9/11 Jumpers',
@@ -195,7 +195,7 @@ url | string | url of the topic
 
 #### Example: Read all utilized topics from blog alias *neonwilderness*
 ```
-const td = new Twoday.Twoday('prod', { delay: 300 });
+const td = new Twoday('prod', { delay: 300 });
 const data = await td.getStoryTopics('neonwilderness');
 console.table(data); // lists: index, name, url
 ```
