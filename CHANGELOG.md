@@ -5,6 +5,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [0.10.2]
+### Fixed
+- getSkin: read skin source from the new skin editor (code element) when the textarea is missing; normalize CRLF to LF
+- Skin tests: expect capitalized hoptype names
+
 ## [0.10.1]
 ### Changed
 - Adapt tests to new call pattern; change script load to compiled dist version

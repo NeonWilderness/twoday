@@ -39,7 +39,7 @@ describe('Can work with Twoday skins', () => {
         expect(typeof result).toBe('object');
         expect(result).toHaveProperty('isModified', true);
         expect(result).toHaveProperty('valid', true);
-        expect(result).toHaveProperty('prototype', 'site');
+        expect(result).toHaveProperty('prototype', 'Site');
         expect(result).toHaveProperty('name', 'page');
       });
   });
@@ -52,7 +52,7 @@ describe('Can work with Twoday skins', () => {
         expect(typeof result).toBe('object');
         expect(result).toHaveProperty('isModified', false);
         expect(result).toHaveProperty('valid', true);
-        expect(result).toHaveProperty('prototype', 'story');
+        expect(result).toHaveProperty('prototype', 'Story');
         expect(result).toHaveProperty('name', 'notModified');
       });
   });
@@ -61,7 +61,7 @@ describe('Can work with Twoday skins', () => {
     return td.isValidHoptype('site.something').then(result => {
       expect(typeof result).toBe('object');
       expect(result).toHaveProperty('valid', true);
-      expect(result).toHaveProperty('prototype', 'site');
+      expect(result).toHaveProperty('prototype', 'Site');
       expect(result).toHaveProperty('name', 'something');
     });
   });
@@ -70,7 +70,7 @@ describe('Can work with Twoday skins', () => {
     return td.isValidHoptype('StOrY.display').then(result => {
       expect(typeof result).toBe('object');
       expect(result).toHaveProperty('valid', true);
-      expect(result).toHaveProperty('prototype', 'story');
+      expect(result).toHaveProperty('prototype', 'Story');
       expect(result).toHaveProperty('name', 'display');
     });
   });
@@ -101,6 +101,8 @@ describe('Can work with Twoday skins', () => {
         expect(data).toHaveProperty('title');
         expect(data).toHaveProperty('description');
         expect(data).toHaveProperty('skin');
+        // skin source must be readable in old (textarea) and new (code element) editor, else diffs crash
+        expect(typeof data.skin).toBe('string');
         expect(data).toHaveProperty('save');
       });
   });

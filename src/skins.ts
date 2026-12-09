@@ -70,6 +70,8 @@ export async function getSkin(this: Twoday, skin: tSkin): Promise<tSkinEnriched>
     const response = await this.delayed(this.got.get(skin.url));
 
     const $ = cheerio.load(response.body);
+    // old editor: <textarea name="skin">; new editor: hidden input (empty) + <code x-ref="skinEditor">
+    const $textarea = $('textarea[name="skin"]');
     return Object.assign(skin, {
       secretKey: $('[name="secretKey"]').val() as string,
       action: $('[name="action"]').val() as string,
@@ -78,7 +80,7 @@ export async function getSkin(this: Twoday, skin: tSkin): Promise<tSkinEnriched>
       module: $('[name="module"]').val() as string,
       title: $('[name="title"]').val() as string,
       description: $('[name="description"]').val() as string,
-      skin: $('[name="skin"]').val() as string,
+      skin: ($textarea.length ? ($textarea.val() as string) : $('[x-ref="skinEditor"]').text()).replace(/\r\n/g, '\n'),
       save: $('[name="save"]').val() as string
     });
   } catch (err) {
